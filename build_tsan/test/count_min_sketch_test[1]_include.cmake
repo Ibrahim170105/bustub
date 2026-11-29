@@ -1,0 +1,5 @@
+if(EXISTS "/home/ahmad-ibrahim-ahmar/Desktop/Ibrahim/CS442/bustub/build_tsan/test/count_min_sketch_test[1]_tests.cmake")
+  include("/home/ahmad-ibrahim-ahmar/Desktop/Ibrahim/CS442/bustub/build_tsan/test/count_min_sketch_test[1]_tests.cmake")
+else()
+  add_test(count_min_sketch_test_NOT_BUILT count_min_sketch_test_NOT_BUILT)
+endif()

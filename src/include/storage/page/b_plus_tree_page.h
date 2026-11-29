@@ -1,15 +1,3 @@
-//===----------------------------------------------------------------------===//
-//
-//                         BusTub
-//
-// b_plus_tree_page.h
-//
-// Identification: src/include/storage/page/b_plus_tree_page.h
-//
-// Copyright (c) 2015-2025, Carnegie Mellon University Database Group
-//
-//===----------------------------------------------------------------------===//
-
 #pragma once
 
 #include <cassert>
@@ -33,20 +21,8 @@ namespace bustub {
 // define page type enum
 enum class IndexPageType { INVALID_INDEX_PAGE = 0, LEAF_PAGE, INTERNAL_PAGE };
 
-/**
- * Both internal and leaf page are inherited from this page.
- *
- * It actually serves as a header part for each B+ tree page and
- * contains information shared by both leaf page and internal page.
- *
- * Header format (size in byte, 12 bytes in total):
- * ---------------------------------------------------------
- * | PageType (4) | CurrentSize (4) | MaxSize (4) |  ...   |
- * ---------------------------------------------------------
- */
 class BPlusTreePage {
  public:
-  // Delete all constructor / destructor to ensure memory safety
   BPlusTreePage() = delete;
   BPlusTreePage(const BPlusTreePage &other) = delete;
   ~BPlusTreePage() = delete;
@@ -62,16 +38,12 @@ class BPlusTreePage {
   void SetMaxSize(int max_size);
   auto GetMinSize() const -> int;
 
-  /*
-   * TODO(P2): Remove __attribute__((__unused__)) if you intend to use the fields.
-   */
  private:
-  // Member variables, attributes that both internal and leaf page share
-  IndexPageType page_type_ __attribute__((__unused__));
+  IndexPageType page_type_;
   // Number of key & value pairs in a page
-  int size_ __attribute__((__unused__));
+  int size_;
   // Max number of key & value pairs in a page
-  int max_size_ __attribute__((__unused__));
+  int max_size_;
 };
 
 }  // namespace bustub

@@ -1,0 +1,5 @@
+if(EXISTS "/home/ahmad-ibrahim-ahmar/Desktop/Ibrahim/CS442/bustub/build_tsan/test/rwlatch_test[1]_tests.cmake")
+  include("/home/ahmad-ibrahim-ahmar/Desktop/Ibrahim/CS442/bustub/build_tsan/test/rwlatch_test[1]_tests.cmake")
+else()
+  add_test(rwlatch_test_NOT_BUILT rwlatch_test_NOT_BUILT)
+endif()

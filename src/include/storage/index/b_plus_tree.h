@@ -122,12 +122,24 @@ class BPlusTree {
   std::shared_ptr<TracedBufferPoolManager> bpm_;
 
  private:
+
+  auto IsSafe(const BPlusTreePage *page, bool is_root, bool is_insert) const -> bool;
+
+  auto Descend(const KeyType &key, Context *ctx, bool is_insert) -> bool;
+
+  void InsertIntoParent(Context *ctx, page_id_t left_id, const KeyType &sep, page_id_t right_id);
+
+  void FixAfterRemove(Context *ctx);
+
   void ToGraph(page_id_t page_id, const BPlusTreePage *page, std::ofstream &out);
 
   void PrintTree(page_id_t page_id, const BPlusTreePage *page);
 
   auto ToPrintableBPlusTree(page_id_t root_id) -> PrintableBPlusTree;
 
+  auto OptimisticInsert(const KeyType &key, const ValueType &value, bool *result) -> bool;
+  
+  auto OptimisticRemove(const KeyType &key) -> bool;
   // member variable
   std::string index_name_;
   KeyComparator comparator_;
