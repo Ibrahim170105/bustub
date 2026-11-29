@@ -11,12 +11,7 @@
 //===----------------------------------------------------------------------===//
 
 #pragma once
-<<<<<<< HEAD
-
-#include <stdint.h>
-=======
 #include <cstdint>
->>>>>>> project0
 #include <memory>
 #include <vector>
 #include "primer/orset.h"
